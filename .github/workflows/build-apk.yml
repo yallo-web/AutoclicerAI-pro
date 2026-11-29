@@ -19,6 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack project archive
+        run: |
+          if [ ! -f settings.gradle.kts ] && [ -f AutoClickerAIPro.zip ]; then
+            unzip -q AutoClickerAIPro.zip -d "$RUNNER_TEMP/src"
+            cp -r "$RUNNER_TEMP/src/AutoClickerAIPro/." .
+          fi
+          if [ ! -f settings.gradle.kts ]; then
+            echo "::error::Нет проекта: загрузите AutoClickerAIPro.zip в корень репозитория"
+            exit 1
+          fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
